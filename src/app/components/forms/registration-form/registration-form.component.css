@@ -1,0 +1,22 @@
+/* Ensure existing styles are present */
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+.register-link {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.register-hyperlink {
+  cursor: pointer;  /* Change cursor to pointer */
+  text-decoration: none;
+  color: #007bff;
+}
+
+.register-hyperlink:hover {
+  font-weight: bold;  /* Make the hyperlink bold on hover */
+  color: #0056b3;
+}

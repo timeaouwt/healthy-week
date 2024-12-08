@@ -1,0 +1,10 @@
+.not-found-container {
+  text-align: center;
+  margin-top: 150px;
+}
+
+.not-found-container img {
+  max-width: 100%;
+  height: auto;
+  margin: 20px 0;
+}

@@ -1,0 +1,15 @@
+<div class="login-container">
+  <div class="toggle-buttons">
+    <button [class.active]="showLoginForm" (click)="toggleForm()">Login</button>
+    <button [class.active]="!showLoginForm" (click)="toggleForm()">Register</button>
+  </div>
+
+  <div class="form-container">
+    <ng-container *ngIf="showLoginForm">
+      <app-login-form [parent]="this"></app-login-form>
+    </ng-container>
+    <ng-container *ngIf="!showLoginForm">
+      <app-registration-form></app-registration-form>
+    </ng-container>
+  </div>
+</div>
