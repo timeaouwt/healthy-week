@@ -7,13 +7,14 @@ import { RecipeListComponent } from './recipe-list/recipe-list.component';
 
 @NgModule({
 
-  declarations: [AppComponent,
-    RecipeListComponent
+  declarations: [
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    AppComponent,
+    RecipeListComponent
   ],
   providers: []
 })
