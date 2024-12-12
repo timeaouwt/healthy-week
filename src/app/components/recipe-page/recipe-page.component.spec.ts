@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RecipesPageComponent } from './recipes-page.component';
+import { RecipesPageComponent } from './recipe-page.component';
 
 describe('RecipesPageComponent', () => {
   let component: RecipesPageComponent;

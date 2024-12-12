@@ -6,6 +6,10 @@ export interface Recipe {
   id: number;
   name: string;
   description: string;
+  duration: number;
+  ingredients: string[];
+  diet: string;
+  daytime: string;
 }
 
 @Injectable({
@@ -18,5 +22,9 @@ export class RecipeService {
 
   getRecipes(): Observable<Recipe[]> {
     return this.http.get<Recipe[]>(this.baseUrl);
+  }
+
+  getRecipesByDiet(diet: string): Observable<Recipe[]> {
+    return this.http.get<Recipe[]>(`${this.baseUrl}/${diet}`);
   }
 }

@@ -1,0 +1,14 @@
+<div>
+  <h2>Recipes</h2>
+  <ul>
+    <li *ngFor="let recipe of recipes">
+      <h3>{{recipe.name}}</h3>
+      <p>{{recipe.description}}</p>
+      <a *ngIf="recipe.description" [href]="recipe.description" target="_blank">More Info</a>
+      <p><strong>Duration:</strong> {{recipe.duration}} minutes</p>
+      <p><strong>Diet:</strong> {{recipe.diet}}</p>
+      <p><strong>Daytime:</strong> {{recipe.daytime}}</p>
+      <!-- <p><strong>Ingredients:</strong> {{recipe.ingredients.join(', ')}}</p> -->
+    </li>
+  </ul>
+</div>

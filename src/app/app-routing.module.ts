@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomePageComponent } from './components/home-page/home-page.component';
-import { RecipesPageComponent } from './components/recipes-page/recipes-page.component';
+import { RecipesPageComponent } from './components/recipe-page/recipe-page.component';
 import { MenuCreatorPageComponent } from './components/menu-creator-page/menu-creator-page.component';
 import { ShoppingListCreatorPageComponent } from './components/shopping-list-creator-page/shopping-list-creator-page.component';
 import { LoginPageComponent } from './components/login-page/login-page.component';

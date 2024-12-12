@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { RecipeService } from '../services/recipe.service';
-imp
+import { RecipeService, Recipe } from '../services/recipe.service';
+
 @Component({
   selector: 'app-recipe-list',
+  standalone: true,
   templateUrl: './recipe-list.component.html',
   styleUrls: ['./recipe-list.component.css']
 })
 export class RecipeListComponent implements OnInit {
-
-  recipes: recipe[] = [];
+  recipes: Recipe[] = [];
 
   constructor(private recipeService: RecipeService) { }
 

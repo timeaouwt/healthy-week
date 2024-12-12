@@ -1,3 +1,19 @@
 import { Routes } from '@angular/router';
+import { HomePageComponent } from './components/home-page/home-page.component';
+import { RecipePageComponent } from './components/recipe-page/recipe-page.component';
+import { MenuCreatorPageComponent } from './components/menu-creator-page/menu-creator-page.component';
+import { ShoppingListCreatorPageComponent } from './components/shopping-list-creator-page/shopping-list-creator-page.component';
+import { LoginPageComponent } from './components/login-page/login-page.component';
+import { NotFoundPageComponent } from './components/not-found-page/not-found-page.component';
+import { RecipeListComponent } from './recipe-list/recipe-list.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: HomePageComponent },
+  { path: 'recipes', component: RecipePageComponent },
+  { path: 'recipes2', component: RecipeListComponent },
+  { path: 'menu-creator', component: MenuCreatorPageComponent },
+  { path: 'shopping-list-creator', component: ShoppingListCreatorPageComponent },
+  { path: 'login', component: LoginPageComponent },
+  { path: '**', component: NotFoundPageComponent }
+];
