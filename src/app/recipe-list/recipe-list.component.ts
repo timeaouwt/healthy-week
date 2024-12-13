@@ -1,10 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { RecipeService, Recipe } from '../services/recipe.service';
+import { RecipeService } from '../services/recipe.service';
+import { Recipe } from '../models/recipe.model';
+import {NgForOf, NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-recipe-list',
-  standalone: true,
   templateUrl: './recipe-list.component.html',
+  standalone: true,
+  imports: [
+    NgForOf,
+    NgIf
+  ],
   styleUrls: ['./recipe-list.component.css']
 })
 export class RecipeListComponent implements OnInit {
@@ -13,8 +19,9 @@ export class RecipeListComponent implements OnInit {
   constructor(private recipeService: RecipeService) { }
 
   ngOnInit(): void {
-    this.recipeService.getRecipes().subscribe(data => {
+    this.recipeService.getRecipes().subscribe((data: Recipe[]) => {
       this.recipes = data;
     });
   }
 }
+

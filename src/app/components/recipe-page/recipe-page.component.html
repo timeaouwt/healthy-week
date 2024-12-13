@@ -1,14 +1,26 @@
 <div>
   <h2>Recipes</h2>
-  <ul>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading recipes...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && recipes.length === 0 && !errorMessage">
+    No recipes found in the database.
+  </div>
+
+  <ul *ngIf="recipes.length > 0">
     <li *ngFor="let recipe of recipes">
-      <h3>{{recipe.name}}</h3>
-      <p>{{recipe.description}}</p>
-      <a *ngIf="recipe.description" [href]="recipe.description" target="_blank">More Info</a>
-      <p><strong>Duration:</strong> {{recipe.duration}} minutes</p>
-      <p><strong>Diet:</strong> {{recipe.diet}}</p>
-      <p><strong>Daytime:</strong> {{recipe.daytime}}</p>
-      <!-- <p><strong>Ingredients:</strong> {{recipe.ingredients.join(', ')}}</p> -->
+      <h3>{{ recipe.name }}</h3>
+      <!-- Use innerHTML to render the description with HTML links -->
+      <div [innerHTML]="recipe.description"></div>
+      <p><strong>Duration:</strong> {{ recipe.duration }} minutes</p>
+      <p><strong>Diet:</strong> {{ recipe.diet }}</p>
+      <p><strong>Daytime:</strong> {{ recipe.daytime }}</p>
     </li>
   </ul>
 </div>

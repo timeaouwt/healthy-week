@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomePageComponent } from './components/home-page/home-page.component';
-import { RecipesPageComponent } from './components/recipe-page/recipe-page.component';
+import { RecipePageComponent } from './components/recipe-page/recipe-page.component';
 import { MenuCreatorPageComponent } from './components/menu-creator-page/menu-creator-page.component';
 import { ShoppingListCreatorPageComponent } from './components/shopping-list-creator-page/shopping-list-creator-page.component';
 import { LoginPageComponent } from './components/login-page/login-page.component';
@@ -10,7 +10,7 @@ import { NotFoundPageComponent } from './components/not-found-page/not-found-pag
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomePageComponent },
-  { path: 'recipes', component: RecipesPageComponent },
+  { path: 'recipes', component: RecipePageComponent },
   { path: 'menu-creator', component: MenuCreatorPageComponent },
   { path: 'shopping-list-creator', component: ShoppingListCreatorPageComponent },
   { path: 'login', component: LoginPageComponent },

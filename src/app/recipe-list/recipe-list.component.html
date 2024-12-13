@@ -1,1 +1,12 @@
-<p>recipe-list works!</p>
+<div *ngIf="recipes.length > 0; else noRecipes">
+  <h2>Recipe List</h2>
+  <ul>
+    <li *ngFor="let recipe of recipes">
+      <h3>{{ recipe.name }}</h3>
+      <p [innerHTML]="recipe.description"></p>
+    </li>
+  </ul>
+</div>
+<ng-template #noRecipes>
+  <p>No recipes found. Please add some recipes.</p>
+</ng-template>
