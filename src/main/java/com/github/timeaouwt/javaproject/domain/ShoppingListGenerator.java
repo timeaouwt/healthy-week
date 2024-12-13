@@ -1,7 +1,6 @@
 package com.github.timeaouwt.javaproject.domain;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

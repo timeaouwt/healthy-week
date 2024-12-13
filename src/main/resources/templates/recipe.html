@@ -1,45 +1,64 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Recipes List</title>
+    <title>My Recipes</title>
+    <meta charset="UTF-8">
     <style>
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
         }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 8px;
-            text-align: left;
+        h1 {
+            color: #333;
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
         }
-        th {
-            background-color: #f2f2f2;
+        .recipe-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .recipe-item {
+            background-color: white;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .recipe-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .recipe-details {
+            color: #7f8c8d;
         }
     </style>
 </head>
 <body>
-<h1>Recipes List</h1>
-<table>
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Diet</th>
-        <th>Daytime</th>
-        <th>Duration</th>
-        <th>Description</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="recipe : ${listRecipes}">
-        <td th:text="${recipe.id}"></td>
-        <td th:text="${recipe.name}"></td>
-        <td th:text="${recipe.diet}"></td>
-        <td th:text="${recipe.daytime}"></td>
-        <td th:text="${recipe.duration}"></td>
-        <td th:text="${recipe.description}"></td>
-    </tr>
-    </tbody>
-</table>
+<h1>My Recipes</h1>
+
+<ul class="recipe-list">
+    <li th:each="recipe : ${listRecipes}" class="recipe-item">
+        <div class="recipe-name" th:text="${recipe.getName()}">Recipe Name</div>
+        <div class="recipe-details">
+            <p th:if="${recipe.getDescription() != null}"
+               th:text="${recipe.getDescription()}">Recipe Description</p>
+
+            <div th:if="${recipe.getIngredients() != null and !recipe.getIngredients().isEmpty()}">
+                <strong>Ingredients:</strong>
+                <ul>
+                    <li th:each="ingredient : ${recipe.getIngredients()}"
+                        th:text="${ingredient}">Ingredient</li>
+                </ul>
+            </div>
+
+        </div>
+    </li>
+</ul>
 </body>
 </html>

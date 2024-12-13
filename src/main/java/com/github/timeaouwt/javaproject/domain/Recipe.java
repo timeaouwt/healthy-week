@@ -1,10 +1,7 @@
 package com.github.timeaouwt.javaproject.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
@@ -12,18 +9,35 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "recipe")
-public class recipe {
+@Data
+public class Recipe {
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Integer id;
+
     private String name;
+
+    public String getName(){
+        return this.name;
+    }
     private String diet;
+
+    public String getDiet(){
+        return this.diet;
+    }
     private String daytime;
+    public String getDaytime(){
+        return this.daytime;
+    }
     private Integer duration;
     private String description;
-  //  @ElementCollection
-   // private List<String> ingredients;
+    public String getDescription(){
+        return this.description;
+    }
+    //  @ElementCollection
+    // private List<String> ingredients;
 
 }

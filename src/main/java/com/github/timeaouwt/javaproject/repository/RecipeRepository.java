@@ -1,11 +1,16 @@
 package com.github.timeaouwt.javaproject.repository;
 
-import com.github.timeaouwt.javaproject.domain.recipe;
+import com.github.timeaouwt.javaproject.domain.Recipe;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-
+import org.springframework.data.domain.Pageable;
+import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface RecipeRepository extends JpaRepository<recipe, Integer> {
+public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
+    List<Recipe> findAll();
+    Page<Recipe> findAll(Pageable page);
+    Optional<Recipe> findByDiet(String diet);
 }
-
