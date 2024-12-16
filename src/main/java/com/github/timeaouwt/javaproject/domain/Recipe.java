@@ -1,17 +1,10 @@
 package com.github.timeaouwt.javaproject.domain;
 
 import jakarta.persistence.*;
-import lombok.*;
 
-@Getter
-@Setter
 @Entity
-@NoArgsConstructor
-@AllArgsConstructor
-@Table(name = "recipe")
-@Data
+@Table(name = "recipes")
 public class Recipe {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,25 +12,68 @@ public class Recipe {
     private Integer id;
 
     private String name;
-
-    public String getName(){
-        return this.name;
-    }
     private String diet;
-
-    public String getDiet(){
-        return this.diet;
-    }
     private String daytime;
-    public String getDaytime(){
-        return this.daytime;
-    }
     private Integer duration;
     private String description;
-    public String getDescription(){
-        return this.description;
-    }
-    //  @ElementCollection
-    // private List<String> ingredients;
 
+    public Recipe() {}
+
+    public Recipe( String name, String diet, String daytime, Integer duration, String description) {
+        this.name = name;
+        this.diet = diet;
+        this.daytime = daytime;
+        this.duration = duration;
+        this.description = description;
+    }
+
+    // Getters
+    public Integer getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDiet() {
+        return diet;
+    }
+
+    public String getDaytime() {
+        return daytime;
+    }
+
+    public Integer getDuration() {
+        return duration;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    // Setters
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDiet(String diet) {
+        this.diet = diet;
+    }
+
+    public void setDaytime(String daytime) {
+        this.daytime = daytime;
+    }
+
+    public void setDuration(Integer duration) {
+        this.duration = duration;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 }
