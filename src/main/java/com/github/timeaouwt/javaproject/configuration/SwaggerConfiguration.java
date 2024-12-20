@@ -13,7 +13,7 @@ public class SwaggerConfiguration {
         return new OpenAPI()
                 .info(new Info()
                         .title("Recipes API")
-                        .version("0.0.1-SNAPSHOT")
+                        .version("1.0")
                         .description("Healthy-Week App")
                         .termsOfService("https://swagger.io/terms/")
                         .license(new License().name("Apache 2.0").url("https://springdoc.org"))

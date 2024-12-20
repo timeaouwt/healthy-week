@@ -31,21 +31,21 @@
 //    }
 //
 //    public Optional<User> updateUser(Long id, User userDetails) {
-//        return userRepository.findById(id).map(user -> {
-//            user.setUserName(userDetails.getUserName());
+//        return userRepository.findById(Math.toIntExact(id)).map(user -> {
+//            user.setUsername(userDetails.getUsername());
 //            user.setEmail(userDetails.getEmail());
 //            user.setPassword(userDetails.getPassword());
-//            user.setRoles(userDetails.getRoles());
+//            user.setRole(userDetails.getRole());
 //            return userRepository.save(user);
 //        });
 //    }
 //
 //    public void deleteUser(Long id) {
-//        userRepository.deleteById(id);
+//        userRepository.deleteById(Math.toIntExact(id));
 //    }
 //
 //    public User authenticate(String username, String password) {
-//        Optional<User> user = userRepository.findByUserName(username);
+//        Optional<User> user = userRepository.findByUsername(username);
 //        if (user.isPresent() && user.get().getPassword().equals(password)) {  // In a real application, encrypt passwords!
 //            return user.get();
 //        }

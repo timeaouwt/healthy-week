@@ -2,6 +2,7 @@ package com.github.timeaouwt.javaproject.domain;
 
 import jakarta.persistence.*;
 
+
 @Entity
 @Table(name = "recipes")
 public class Recipe {

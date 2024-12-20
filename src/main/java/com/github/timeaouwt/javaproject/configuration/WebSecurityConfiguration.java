@@ -1,6 +1,5 @@
 package com.github.timeaouwt.javaproject.configuration;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,60 +14,41 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher;
 
-@Slf4j
-@RequiredArgsConstructor
 @Configuration
 @EnableWebSecurity
 @EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true, jsr250Enabled = true)
-public class WebSecurityConfiguration  {
+public class WebSecurityConfiguration {
 
-    private final UserDetailsService userDetailsService;
+    private static final Logger log = LoggerFactory.getLogger(WebSecurityConfiguration.class);
+
+    private final UserDetailsService customUserDetailsService;
+
+    public WebSecurityConfiguration(UserDetailsService customUserDetailsService) {
+        this.customUserDetailsService = customUserDetailsService;
+    }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.csrf(csrf ->csrf.disable());
+        httpSecurity.csrf(csrf -> csrf.disable());
         httpSecurity.authorizeHttpRequests(auth -> auth
                         .requestMatchers(antMatcher(HttpMethod.DELETE)).hasRole("ADMIN")
-                        .requestMatchers(antMatcher("/teams/**")).hasAnyRole("USER", "ADMIN")
-                        .requestMatchers(antMatcher("/groups/**")).hasRole("ADMIN")
+                        .requestMatchers(antMatcher("/api/recipes/")).hasAnyRole("USER", "ADMIN")
+                        .requestMatchers(antMatcher("/api/recipes/paged")).hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(Customizer.withDefaults());
         return httpSecurity.build();
     }
-// IN MEMORY SOLUTION
-//    @Bean
-//    public PasswordEncoder passwordEncoder() {
-//        return NoOpPasswordEncoder.getInstance();
-//
-//    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
-
     }
-
-// IN MEMORY SOLUTION
-//    @Bean
-//    public AuthenticationManager authManager(HttpSecurity http) throws Exception {
-//        AuthenticationManagerBuilder authenticationManagerBuilder =
-//                http.getSharedObject(AuthenticationManagerBuilder.class);
-//
-//        authenticationManagerBuilder.inMemoryAuthentication()
-//                .withUser("user")
-//                .password(passwordEncoder().encode("user"))
-//                .roles("USER")
-//                .and()
-//                .withUser("admin")
-//                .password(passwordEncoder().encode("admin"))
-//                .roles("ADMIN", "USER");
-//        return authenticationManagerBuilder.build();
-//    }
 
     @Bean
     public AuthenticationManager authManager(HttpSecurity http) throws Exception {
@@ -80,7 +60,4 @@ public class WebSecurityConfiguration  {
                 .passwordEncoder(passwordEncoder());
         return authenticationManagerBuilder.build();
     }
-
-
 }
-
