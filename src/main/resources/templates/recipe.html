@@ -17,6 +17,34 @@
             border-bottom: 2px solid #ddd;
             padding-bottom: 10px;
         }
+        .filter-form {
+            background-color: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .filter-form label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .filter-form select, .filter-form input {
+            margin-right: 15px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        .filter-form button {
+            padding: 8px 12px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .filter-form button:hover {
+            background-color: #218838;
+        }
         .recipe-list {
             list-style-type: none;
             padding: 0;
@@ -42,23 +70,50 @@
 <body>
 <h1>My Recipes</h1>
 
-<ul class="recipe-list">
+<!-- Filter Form -->
+<form action="/recipe" method="get" class="filter-form">
+    <label for="diet">Diet:</label>
+    <select id="diet" name="diet">
+        <option value="">All</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="vegan">Vegan</option>
+        <option value="gluten-free">Gluten-Free</option>
+    </select>
+
+    <label for="daytime">Daytime:</label>
+    <select id="daytime" name="daytime">
+        <option value="">All</option>
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
+    </select>
+
+    <label for="maxDuration">Max Duration (mins):</label>
+    <input type="number" id="maxDuration" name="maxDuration">
+
+    <button type="submit">Filter</button>
+</form>
+
+<h1>Recipes</h1>
+
+<p th:if="${listRecipes == null || #lists.isEmpty(listRecipes)}">No recipes found for the given criteria.</p>
+
+<ul class="recipe-list" th:if="${listRecipes != null && !#lists.isEmpty(listRecipes)}">
     <li th:each="recipe : ${listRecipes}" class="recipe-item">
-        <div class="recipe-name" th:text="${recipe.getName()}">Recipe Name</div>
+
+        <div class="recipe-name" th:text="${recipe.name}">Recipe Name</div>
+
         <div class="recipe-details">
-            <p th:if="${recipe.getDescription() != null}"
-               th:text="${recipe.getDescription()}">Recipe Description</p>
+            <p th:utext="${recipe.description}">Description</p>
 
-            <div th:if="${recipe.getIngredients() != null and !recipe.getIngredients().isEmpty()}">
-                <strong>Ingredients:</strong>
-                <ul>
-                    <li th:each="ingredient : ${recipe.getIngredients()}"
-                        th:text="${ingredient}">Ingredient</li>
-                </ul>
-            </div>
+            <p th:text="'Duration: ' + ${recipe.duration} + ' minutes'">Duration</p>
 
+            <p th:text="'Daytime: ' + ${recipe.daytime}">Daytime</p>
+
+            <p th:text="'Diet: ' + ${recipe.diet}">Diet</p>
         </div>
     </li>
 </ul>
+
 </body>
 </html>

@@ -31,15 +31,15 @@ public class Recipe {
     // Getters
     public Integer getId() {
         return id;
-    }
+    };
 
     public String getName() {
         return name;
-    }
+    };
 
     public String getDiet() {
         return diet;
-    }
+    };
 
     public String getDaytime() {
         return daytime;
