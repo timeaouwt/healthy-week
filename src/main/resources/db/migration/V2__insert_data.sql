@@ -1,8 +1,10 @@
 -- Insert users
+
 INSERT INTO users (username, email, role, password) VALUES
-                                                        ('username1', 'username1@gmail.com', 'ROLE_ADMIN', '$2a$10$VRJh6RWQ7EcQw2G9GMSKY.yhaw7bReoq5fJbBiomk1Xaosa2OgJni'),
-                                                        ('username2', 'username2@gmail.com', 'ROLE_USER', '$2a$10$mSmYDoB8jSrdrTvEK9vTIesiV53q5.B/Ln2IWweHmqRCC.7Rw.ZhG'),
-                                                        ('username3', 'username3@gmail.com', 'ROLE_USER', '$2a$10$mSmYDoB8jSrdrTvEK9vTIesiV53q5.B/Ln2IWweHmqRCC.7Rw.ZhG');
+    ('username1', 'username1@gmail.com', 'ROLE_ADMIN', 'password1'),
+    ('username2', 'username2@gmail.com', 'ROLE_USER', 'password2'),
+    ('username3', 'username3@gmail.com', 'ROLE_USER', 'password3');
+
 
 -- Insert recipes
 INSERT INTO recipes (name, diet, daytime, duration, description) VALUES

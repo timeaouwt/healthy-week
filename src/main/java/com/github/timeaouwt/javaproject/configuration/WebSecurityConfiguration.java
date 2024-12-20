@@ -11,7 +11,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.slf4j.Logger;
@@ -24,7 +24,6 @@ import static org.springframework.security.web.util.matcher.AntPathRequestMatche
 public class WebSecurityConfiguration {
 
     private static final Logger log = LoggerFactory.getLogger(WebSecurityConfiguration.class);
-
     private final UserDetailsService customUserDetailsService;
 
     public WebSecurityConfiguration(UserDetailsService customUserDetailsService) {
@@ -33,22 +32,39 @@ public class WebSecurityConfiguration {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.csrf(csrf -> csrf.disable());
-        httpSecurity.authorizeHttpRequests(auth -> auth
-                        .requestMatchers(antMatcher(HttpMethod.DELETE)).hasRole("ADMIN")
-                        .requestMatchers(antMatcher("/api/recipes/")).hasAnyRole("USER", "ADMIN")
-                        .requestMatchers(antMatcher("/api/recipes/paged")).hasRole("ADMIN")
+        httpSecurity
+                .csrf(csrf -> csrf
+                        .ignoringRequestMatchers(antMatcher("/h2-console/**")))
+                .headers(headers -> headers
+                        .frameOptions(frameOptions -> frameOptions.disable()))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(antMatcher("/h2-console/**")).permitAll()
+                        .requestMatchers(antMatcher("/login")).permitAll()
+                        .requestMatchers(antMatcher(HttpMethod.DELETE)).hasAuthority("ROLE_ADMIN")
+                        .requestMatchers(antMatcher("/api/recipes/")).hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
+                        .requestMatchers(antMatcher("/api/recipes/paged")).hasAuthority("ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .defaultSuccessUrl("/welcome", true)
+                        .failureUrl("/login?error=true")
+                        .permitAll()
+                )
+                .logout(logout -> logout
+                        .logoutSuccessUrl("/login?logout=true")
+                        .permitAll()
+                )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                )
                 .httpBasic(Customizer.withDefaults());
+
         return httpSecurity.build();
     }
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+    @Bean public PasswordEncoder passwordEncoder() {
+        return NoOpPasswordEncoder.getInstance(); }
 
     @Bean
     public AuthenticationManager authManager(HttpSecurity http) throws Exception {
