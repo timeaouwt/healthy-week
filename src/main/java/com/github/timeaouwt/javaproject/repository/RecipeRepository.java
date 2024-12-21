@@ -17,7 +17,7 @@ public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
     List<Recipe> findByDietAndDaytime(String diet, String daytime);
 
     Page<Recipe> findAll(Pageable pageable);
-
+    List<Recipe> findByDaytime(String daytime);
     List<Recipe> findByDiet(String diet);
 
     @Query("SELECT r FROM Recipe r WHERE "

@@ -70,23 +70,24 @@ public class MenuGeneratorService {
     }
 
     public Map<String, Map<String, Recipe>> generateWeeklyMenu(String diet) {
+            System.out.println("Generating menu for diet: " + diet);
+
         Map<String, Map<String, Recipe>> weeklyMenu = new LinkedHashMap<>();
 
-        // Initialize the structure
         for (String mealTime : MEAL_TIMES) {
             Map<String, Recipe> dayMap = new LinkedHashMap<>();
-            List<Recipe> availableRecipes = recipeRepository.findByDietAndDaytime(diet, mealTime);
+            List<Recipe> availableRecipes;
+
+            if (diet == null || diet.isEmpty()) {
+                availableRecipes = recipeRepository.findByDaytime(mealTime);
+            } else {
+                availableRecipes = recipeRepository.findByDietAndDaytime(diet, mealTime);
+            }
 
             List<Recipe> remainingRecipes = new ArrayList<>(availableRecipes);
 
             for (String day : DAYS) {
                 if (!remainingRecipes.isEmpty()) {
-                    int randomIndex = new Random().nextInt(remainingRecipes.size());
-                    Recipe selectedRecipe = remainingRecipes.remove(randomIndex);
-                    dayMap.put(day, selectedRecipe);
-                } else if (!availableRecipes.isEmpty()) {
-                    // If we've used all recipes, replenish the list
-                    remainingRecipes = new ArrayList<>(availableRecipes);
                     int randomIndex = new Random().nextInt(remainingRecipes.size());
                     Recipe selectedRecipe = remainingRecipes.remove(randomIndex);
                     dayMap.put(day, selectedRecipe);
@@ -100,38 +101,5 @@ public class MenuGeneratorService {
         return weeklyMenu;
     }
 
-    public Map<String, Map<String, Recipe>> getMenuForUser(Integer userId) {
-        List<MenuTable> menus = getMenusForUser(userId);
-        if (menus.isEmpty()) {
-            return new LinkedHashMap<>();
-        }
 
-        MenuTable latestMenu = menus.get(0);
-        Map<String, Map<String, Recipe>> organizedMenu = new LinkedHashMap<>();
-
-        // Initialize the structure
-        for (String mealTime : MEAL_TIMES) {
-            organizedMenu.put(mealTime, new LinkedHashMap<>());
-            for (String day : DAYS) {
-                organizedMenu.get(mealTime).put(day, null);
-            }
-        }
-
-        // Organize recipes by meal time and day
-        List<Recipe> recipes = latestMenu.getRecipes();
-        int recipeIndex = 0;
-
-        for (String day : DAYS) {
-            for (String mealTime : MEAL_TIMES) {
-                if (recipeIndex < recipes.size()) {
-                    Recipe recipe = recipes.get(recipeIndex++);
-                    if (recipe.getDaytime().equalsIgnoreCase(mealTime)) {
-                        organizedMenu.get(mealTime).put(day, recipe);
-                    }
-                }
-            }
-        }
-
-        return organizedMenu;
-    }
 }

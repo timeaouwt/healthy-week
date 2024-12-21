@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Weekly Menu</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .recipe-link {
+            text-decoration: none;
+            color: #0066cc;
+        }
+        .recipe-link:hover {
+            text-decoration: underline;
+        }
+        .duration {
+            display: block;
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<h1>Weekly Menu - <span th:text="${diet}">Diet Type</span></h1>
+
+<div th:if="${weeklyMenu != null}">
+    <table>
+        <thead>
+        <tr>
+            <th>Daytime</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+            <th>Sunday</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="mealTime : ${weeklyMenu}">
+            <td th:text="${mealTime.key}">Meal Time</td>
+            <td th:each="day : ${mealTime.value}">
+                <th:block th:if="${day.value != null}">
+                    <a th:href="${day.value.description}"
+                       th:text="${day.value.name}"
+                       class="recipe-link"
+                       target="_blank">Recipe Name</a>
+                    <span th:text="${'(' + day.value.duration + ' min)'}"
+                          class="duration"></span>
+                </th:block>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

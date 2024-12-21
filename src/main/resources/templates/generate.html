@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Weekly Menu Generator</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h1>Weekly Menu Generator</h1>
+
+<form action="/menu/generate" method="post" th:action="@{/menu/generate}" th:object="${form}">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+    <input type="hidden" name="userId" value="1"/> <!-- Replace with actual userId as needed -->
+
+    <label for="diet">Diet:</label>
+    <select id="diet" name="diet">
+        <option value="">Select Diet</option>
+        <option value="vegetarian">Vegetarian</option>
+        <option value="vegan">Vegan</option>
+    </select>
+
+    <button type="submit">Generate Menu</button>
+</form>
+</body>
+</html>
