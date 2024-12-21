@@ -11,7 +11,7 @@ public class ShoppingListGeneratorController {
     @Autowired
     private ShoppingListGeneratorService shoppingListGeneratorService;
 
-    @PostMapping("/generate")
+    @PostMapping("/generateshop")
     public String generateShoppingList(@RequestBody String menu) {
         return shoppingListGeneratorService.generateShoppingList(menu);
     }

@@ -6,12 +6,24 @@ CREATE TABLE users (
                        password VARCHAR(300)
 );
 
+DROP TABLE IF EXISTS recipes CASCADE;
+DROP TABLE IF EXISTS menu_table CASCADE;
+
+CREATE TABLE menu_table (
+                            id BIGINT PRIMARY KEY AUTO_INCREMENT,
+                            diet VARCHAR(255),
+                            date DATE,
+                            user_id BIGINT,
+                            FOREIGN KEY (user_id) REFERENCES users(id)
+);
 
 CREATE TABLE recipes (
-                         id INT AUTO_INCREMENT PRIMARY KEY,
-                         name VARCHAR(255) NOT NULL,
-                         diet VARCHAR(50),
-                         daytime VARCHAR(50),
-                         duration INT,
-                         description TEXT
+                         id INTEGER PRIMARY KEY AUTO_INCREMENT,
+                         name VARCHAR(255),
+                         diet VARCHAR(255),
+                         daytime VARCHAR(255),
+                         duration INTEGER,
+                         description TEXT,
+                         menu_table_id BIGINT,
+                         FOREIGN KEY (menu_table_id) REFERENCES menu_table(id)
 );

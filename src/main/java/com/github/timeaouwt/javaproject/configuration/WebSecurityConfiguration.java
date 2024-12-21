@@ -43,6 +43,7 @@ public class WebSecurityConfiguration {
                         .requestMatchers(antMatcher(HttpMethod.DELETE)).hasAuthority("ROLE_ADMIN")
                         .requestMatchers(antMatcher("/api/recipes/")).hasAnyAuthority("ROLE_USER", "ROLE_ADMIN")
                         .requestMatchers(antMatcher("/api/recipes/paged")).hasAuthority("ROLE_ADMIN")
+                        .requestMatchers(antMatcher("/menu/generate"), antMatcher("/menu/display")).permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -63,8 +64,10 @@ public class WebSecurityConfiguration {
         return httpSecurity.build();
     }
 
-    @Bean public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance(); }
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return NoOpPasswordEncoder.getInstance();
+    }
 
     @Bean
     public AuthenticationManager authManager(HttpSecurity http) throws Exception {

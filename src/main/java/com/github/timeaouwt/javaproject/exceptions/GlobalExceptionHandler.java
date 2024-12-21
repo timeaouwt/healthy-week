@@ -14,7 +14,6 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("Internal Server Error", e.getMessage());
     }
 
-    // Add other exception handlers as needed
 }
 
 class ErrorResponse {
@@ -26,5 +25,4 @@ class ErrorResponse {
         this.details = details;
     }
 
-    // Getters and setters
 }

@@ -1,11 +1,8 @@
 package com.github.timeaouwt.javaproject.domain;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -28,11 +25,12 @@ public class User {
     @Column
     private String role;
 
-    // Default constructor
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<MenuTable> menus = new ArrayList<>();
+
     public User() {
     }
 
-    // Parameterized constructor
     public User(Integer id, String username, String email, String password, String role) {
         this.id = id;
         this.username = username;
@@ -80,5 +78,13 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public List<MenuTable> getMenus() {
+        return menus;
+    }
+
+    public void setMenus(List<MenuTable> menus) {
+        this.menus = menus;
     }
 }

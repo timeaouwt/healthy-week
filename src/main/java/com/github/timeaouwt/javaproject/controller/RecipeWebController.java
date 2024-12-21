@@ -1,4 +1,4 @@
-package com.github.timeaouwt.javaproject.web;
+package com.github.timeaouwt.javaproject.controller;
 
 import com.github.timeaouwt.javaproject.domain.Recipe;
 import com.github.timeaouwt.javaproject.service.RecipeService;
@@ -25,11 +25,9 @@ public class RecipeWebController {
             @RequestParam(required = false) Integer maxDuration,
             Model model) {
 
-        // Convert empty strings to null
         diet = (diet != null && diet.isEmpty()) ? null : diet;
         daytime = (daytime != null && daytime.isEmpty()) ? null : daytime;
 
-        // Fetch recipes based on the adjusted parameters
         List<Recipe> recipes = recipeService.getFilteredRecipes(diet, daytime, maxDuration);
 
         System.out.println("Diet: " + diet + ", Daytime: " + daytime + ", Max Duration: " + maxDuration);

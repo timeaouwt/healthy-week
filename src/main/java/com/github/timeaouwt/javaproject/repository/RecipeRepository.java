@@ -10,9 +10,11 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface RecipeRepository extends JpaRepository<Recipe, Long> {
+public interface RecipeRepository extends JpaRepository<Recipe, Integer> {
 
     List<Recipe> findAll();
+
+    List<Recipe> findByDietAndDaytime(String diet, String daytime);
 
     Page<Recipe> findAll(Pageable pageable);
 
@@ -23,4 +25,7 @@ public interface RecipeRepository extends JpaRepository<Recipe, Long> {
             + "AND (?2 IS NULL OR r.daytime = ?2) "
             + "AND (?3 IS NULL OR r.duration <= ?3)")
     List<Recipe> findRecipes(String diet, String daytime, Integer maxDuration);
-}
+    Recipe findByName(String name);
+
+    }
+

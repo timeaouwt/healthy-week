@@ -104,7 +104,7 @@
         <div class="recipe-name" th:text="${recipe.name}">Recipe Name</div>
 
         <div class="recipe-details">
-            <p th:utext="${recipe.description}">Description</p>
+            <p th:utext="${recipe.description}">Description</p> <!-- This will render the HTML tags in the description correctly -->
 
             <p th:text="'Duration: ' + ${recipe.duration} + ' minutes'">Duration</p>
 

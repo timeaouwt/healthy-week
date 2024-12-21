@@ -20,5 +20,4 @@ public class ShoppingList {
     @ElementCollection
     private List<String> ingredients;
 
-    // Getters and setters
 }
