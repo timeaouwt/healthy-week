@@ -82,9 +82,9 @@ A weekly menu is a collection of meal plans that covers an entire week. From thi
 
 ## Next Steps
 
-- Check out the [User Guide](user_guide.md) for more detailed usage information
-- See [API Reference](api_reference.md) for complete class and method documentation
-- Browse [Examples](examples/) for more complex use cases
+- Check out the [User Guide](gettingStarted.md) for more detailed usage information
+- See [API Reference](menuMAsterAPIREf.md) for complete class and method documentation
+
 
 ## Sample Data
 
