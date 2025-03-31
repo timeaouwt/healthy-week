@@ -239,7 +239,7 @@ The preferences dictionary used by `generate_weekly_menu()` has the following st
 }
 ```
 
-## Export Formats
+## Export Format
 
 The `export_menu()` and `export_shopping_list()` methods support the following formats:
 - `"text"`: Plain text format
